@@ -128,7 +128,7 @@ public class Drivetrain {
         m_gyro.getRotation2d(), m_leftEncoder.getDistance(), m_rightEncoder.getDistance(), pose);
   }
 
-  /** Check the current robot pose. */
+  /** Check the current robot pose. (meters) */
   public Pose2d getPose() {
     return m_odometry.getPoseMeters();
   }
