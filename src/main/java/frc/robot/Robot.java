@@ -64,7 +64,7 @@ public class Robot extends TimedRobot {
 
   /** Drive forward for the specified amount of meters, then turn the specified amount of degrees
    * <p>
-   * Can choose speed (m/s, max of 3 m/s) and rotational speed (rad/s, max of pi rad/s)
+   * Can choose speed (m/s, max of 3 m/s) and rotational speed (deg/s, max of 180 deg/s)
    * <p>
    * Repeats as many times as specified in the steps argument
    */
@@ -93,7 +93,7 @@ public class Robot extends TimedRobot {
       {
         if (diffRot < degrees)
         {
-          m_drive.drive(0, rotSpeed);
+          m_drive.drive(0, rotSpeed * (Math.PI / 180));
         }
         else
         {
@@ -129,7 +129,7 @@ public class Robot extends TimedRobot {
   public void autonomousPeriodic() {
     /* Drives robot one meter, then turns ~90 degrees CCW
        Does it four times, follows a square path */
-    driveAndTurn(1, 83.5, 1, Math.PI / 3, 4);
+    driveAndTurn(1, 83.5, 1, 60, 4);
   }
 
   @Override
