@@ -8,7 +8,7 @@ package frc.robot;
 //import edu.wpi.first.math.controller.LTVUnicycleController;
 import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
+//import edu.wpi.first.math.geometry.Rotation2d;
 /* 
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.trajectory.Trajectory;
@@ -81,19 +81,31 @@ public class Robot extends TimedRobot {
     if (step < steps)
     {
       if (!isTurning)      
-        if (distanceTraveled < meters) 
-          m_drive.drive(speed, 0);
+      {
+        if (distanceTraveled < meters - 0.01) 
+        {
+          m_drive.drive(speed * ((meters - distanceTraveled) / meters), 0);
+        }
+        else if (distanceTraveled > meters + 0.01) 
+        {
+          m_drive.drive(-speed * ((meters - distanceTraveled) / meters), 0);
+        }
         else
         {
           lastPose = m_drive.getPose();
           step++;
           isTurning = true;
         }
+      }
       else
       {
-        if (diffRot < degrees)
+        if (diffRot < degrees - 1)
         {
-          m_drive.drive(0, rotSpeed * (Math.PI / 180));
+          m_drive.drive(0, rotSpeed * (Math.PI / 180) * ((degrees - diffRot) / degrees));
+        }
+        else if (diffRot > degrees + 1)
+        {
+          m_drive.drive(0, -rotSpeed * (Math.PI / 180) * ((degrees - diffRot) / degrees));
         }
         else
         {
@@ -129,7 +141,7 @@ public class Robot extends TimedRobot {
   public void autonomousPeriodic() {
     /* Drives robot one meter, then turns ~90 degrees CCW
        Does it four times, follows a square path */
-    driveAndTurn(1, 83.5, 1, 60, 4);
+    driveAndTurn(1, 90, 1, 60, 4);
   }
 
   @Override
